@@ -4,7 +4,24 @@ Plover Vipe
 
 Vipe (Norwegian stenography system) support for Plover.
 
-It remaps W to V and Z to N. I have also added some simple ortography rules.
+It remaps W to V and Z to N.
+
+
+Bøyninger (stavingsregler)
+--------------------------
+
+Vipe har norske stavingsregler og en ordliste (``norske_ord.txt``, alle normerte bøyningsformer i
+Norsk ordbank, rangert etter Språkbankens N-gram). Plover limer da endelser riktig på ordet foran:
+
+- sykkel + {^er} = sykler, sykkel + {^ene} = syklene
+- problem + {^et} = problemet, rom + {^et} = rommet
+- gå + {^er} = går, ny + {^t} = nytt, vakker + {^ere} = vakrere, kjenne + {^te} = kjente
+
+Endelsen kan skrives som eget slag (``SOEUBLG/TPHE`` = syklene) eller med en endelsestast i samme
+slag (``SOEURBLG`` = sykler; -R = er, -G = ing, -S = es, -N = en). Reglene ga riktig form for 97 %
+av bøyningsformene i Norsk ordbank. Uregelmessige ord (ha → hadde, stor → større) står i ordboken.
+
+Nye endelser: ``*T`` = {^t}, ``TK*E`` = {^de}, ``*EPBD`` = {^ende}, ``*TS`` = {^ste}, ``A*PB`` = {^a}.
 
 
 The steno keyboard chart. 

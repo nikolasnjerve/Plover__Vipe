@@ -29,35 +29,39 @@ NUMBERS = {
 
 UNDO_STROKE_STENO = '*'
 
+# Stavingsregler for endelser skrevet som {^er}, {^ene}, {^te} osv. Reglene lager forslag,
+# og ordlisten (ORTHOGRAPHY_WORDLIST) velger det forslaget som er et ekte ord:
+# sykkel + er = sykler, problem + et = problemet, rom + et = rommet, gå + er = går.
+# Uregelmessige ord (ha -> hadde, stor -> større) står i ordboken i stedet.
 ORTHOGRAPHY_RULES = [
-        # == +ene ==
-    # e + ene = ene
-    (r"^(.+)e \^ ene$", r"\1ene"),
-    
-        # == +er ==
-	# e + er = er
-	(r"^(.+)e \^ er$", r"\1er"),
-	
-        # == +es ==
-    # e + es = es
-	(r"^(.+)e \^ es$", r"\1es"),
-    
-        # == +en ==
-	# e + en = en
-	(r"^(.+)e \^ en$", r"\1en"),
-	# m + en = mmen
-	(r"^(.+)m \^ en$", r"\1mmen"),
-    
-        # == +et ==
-	# m + et = mmet
-	(r"^(.+)m \^ et$", r"\1mmet"),
-    # nal + et = nalt
+    # jente + er = jenter, lese + er = leser: e-en faller bort foran en endelse som begynner med vokal
+    (r"^(.+)e \^ ([aeiouyæøå].*)$", r"\1\2"),
+    # sykkel + er = sykler, gammel + e = gamle: dobbel konsonant + e[lnr] mister e og én konsonant
+    (r"^(.*[aeiouyæøå])([bdfgklmnprstv])\2e([lnr]) \^ ([aeiouyæøå].*)$", r"\1\2\3\4"),
+    # vinter + er = vintrer, åpen + e = åpne, vakker + ere = vakrere: e[lnr] mister e
+    (r"^(.+[^aeiouyæøå])e([lnr]) \^ ([aeiouyæøå].*)$", r"\1\2\3"),
+    # rom + et = rommet, dum + e = dumme: kort vokal + én konsonant dobles
+    (r"^(.*[^aeiouyæøå][aeiouyæøå])([bdfgklmnprstv]) \^ ([aeiouyæøå].*)$", r"\1\2\2\3"),
+    # viktig + t = viktig
+    (r"^(.+ig) \^ t$", r"\1"),
+    # grønn + t = grønt
+    (r"^(.*)([bdfgklmnprstv])\2 \^ t$", r"\1\2t"),
+    # leve + de = levde, lese + te = leste
+    (r"^(.+)e \^ (de|te|t)$", r"\1\2"),
+    # kjenne + te = kjente, spille + te = spilte
+    (r"^(.*)([bdfgklmnprstv])\2e? \^ (te|t|de)$", r"\1\2\3"),
+    # gå + er = går, tro + er = tror
+    (r"^(.+[aiouyæøå]) \^ er$", r"\1r"),
+    # ny + t = nytt, blå + t = blått
+    (r"^(.+[aeiouyæøå]) \^ t$", r"\1tt"),
+    # nasjonal + et = nasjonalt
     (r"^(.+)nal \^ et$", r"\1nalt"),
-]	
+]
 
 ORTHOGRAPHY_RULES_ALIASES = {}
 
-ORTHOGRAPHY_WORDLIST = None
+# Alle normerte bøyningsformer i Norsk ordbank, rangert etter bruk (Språkbankens N-gram).
+ORTHOGRAPHY_WORDLIST = "norske_ord.txt"
 
 KEYMAPS = {
     'Gemini PR': {
