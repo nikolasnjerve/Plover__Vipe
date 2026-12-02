@@ -56,9 +56,13 @@ ORTHOGRAPHY_RULES = [
     (r"^(.+[aeiouyæøå]) \^ t$", r"\1tt"),
     # nasjonal + et = nasjonalt
     (r"^(.+)nal \^ et$", r"\1nalt"),
+    # les + ende = lesende (trengs for aliaset ene -> ende under)
+    (r"^(.+) \^ (ende)$", r"\1\2"),
 ]
 
-ORTHOGRAPHY_RULES_ALIASES = {}
+# {^ene} (TPHE) prøver også -ende, og ordlisten velger: bil + ene = bilene, les + ene = lesende.
+# Er begge ekte ord (tid: tidene/tidende), vinner det vanligste. *EPBD gir alltid -ende.
+ORTHOGRAPHY_RULES_ALIASES = {"ene": "ende"}
 
 # Alle normerte bøyningsformer i Norsk ordbank, rangert etter bruk (Språkbankens N-gram).
 ORTHOGRAPHY_WORDLIST = "norske_ord.txt"

@@ -21,6 +21,9 @@ Endelsen kan skrives som eget slag (``SOEUBLG/TPHE`` = syklene) eller med en end
 slag (``SOEURBLG`` = sykler; -R = er, -G = ing, -S = es, -N = en). Reglene ga riktig form for 97 %
 av bøyningsformene i Norsk ordbank. Uregelmessige ord (ha → hadde, stor → større) står i ordboken.
 
+``TPHE`` ({^ene}) velger selv mellom -ene og -ende: bil → bilene, les/lese → lesende. Er begge ekte
+ord (tid: tidene/tidende), vinner det vanligste. ``*EPBD`` gir alltid -ende.
+
 Nye endelser: ``*T`` = {^t}, ``TK*E`` = {^de}, ``*EPBD`` = {^ende}, ``*TS`` = {^ste}, ``A*PB`` = {^a}.
 
 
