@@ -10,7 +10,7 @@ It remaps W to V and Z to N.
 Hovedordboken
 -------------
 
-``vipe_main.json`` er én samlet hovedordbok, i likhet med Plovers engelske ``main.json``: Vipes egne
+``vipe_hoved-ordbok.json`` er én samlet hovedordbok, i likhet med Plovers engelske ``main.json``: Vipes egne
 slag og ordboken fra Norsk ordbank (laget med norsk-plover-ordbokgenerator), til sammen omtrent
 295 000 slag. Er det samme slaget brukt i begge, vinner Vipe. Du trenger ikke lenger
 ``norsk_ordbank.json`` i Plover.

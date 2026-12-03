@@ -230,4 +230,4 @@ KEYMAPS = {
 }
 
 DICTIONARIES_ROOT: str = 'asset:plover_vipe:dictionaries'
-DEFAULT_DICTIONARIES = ('vipe_main.json', 'vipe_commands.json')
+DEFAULT_DICTIONARIES = ('vipe_hoved-ordbok.json', 'vipe_commands.json')
