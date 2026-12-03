@@ -50,6 +50,8 @@ ORTHOGRAPHY_RULES = [
     (r"^(.+)e \^ (de|te|t)$", r"\1\2"),
     # kjenne + te = kjente, spille + te = spilte
     (r"^(.*)([bdfgklmnprstv])\2e? \^ (te|t|de)$", r"\1\2\3"),
+    # lærer + ene = lærerne, spiller + ene = spillerne
+    (r"^(.+)er \^ ene$", r"\1erne"),
     # gå + er = går, tro + er = tror
     (r"^(.+[aiouyæøå]) \^ er$", r"\1r"),
     # ny + t = nytt, blå + t = blått
