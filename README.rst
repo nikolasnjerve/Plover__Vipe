@@ -15,6 +15,10 @@ slag og ordboken fra Norsk ordbank (laget med norsk-plover-ordbokgenerator), til
 295 000 slag. Er det samme slaget brukt i begge, vinner Vipe. Du trenger ikke lenger
 ``norsk_ordbank.json`` i Plover.
 
+Ord som ville slukt et vanlig ordpar, har fått nye slag. Plover velger alltid det lengste
+oppslaget, så ``TKU/HRES`` = dulles gjorde at «du leste» ble «dulles te». Nå er dulles ``TKULS``.
+Omtrent 11 000 sjeldne ord er flyttet slik (se ``frasekonflikter.py`` i norsk-plover-ordbokgenerator).
+
 
 Bøyninger (stavingsregler)
 --------------------------
